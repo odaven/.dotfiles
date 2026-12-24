@@ -3,14 +3,12 @@
 set -euo pipefail
 
 sudo -v
+
 sudo apt update -q
 sudo apt upgrade -yq
 sudo apt install -yq git zsh
 
-if [[ -e "$HOME/.dotfiles" ]]; then
-  echo "Error: $HOME/.dotfiles already exists. Run its systems/mintbook/bootstrap instead." >&2
-  exit 1
-fi
-
+rm -rf "$HOME/.dotfiles"
 git clone https://github.com/odaven/.dotfiles.git "$HOME/.dotfiles"
+
 "$HOME/.dotfiles/systems/mintbook/bootstrap"
