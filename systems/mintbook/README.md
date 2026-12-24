@@ -15,6 +15,3 @@ MacBookPro14,1
 ```sh
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/odaven/.dotfiles/master/systems/mintbook/bootstrap-remote)"
 ```
-
-The remote installer requires `~/.dotfiles` not to exist. The remote URL works
-once this configuration is available on the repository's `master` branch.
