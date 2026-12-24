@@ -1,10 +1,9 @@
 # MintBook setup
 
-Install Linux Mint on the MacBook Pro, then run the bootstrap as your normal user.
-The bootstrap installs the Pi's tools, Docker and Tailscale, links the dotfiles,
-and changes the login shell to zsh. It also removes the user's existing shell
-startup files and history, as in the Pi setup. Docker group membership takes
-effect after logging out and back in.
+The bootstrap scripts are commented out for review and do not install or configure
+anything. They document the Pi-based setup planned for Linux Mint, including
+Docker, Tailscale and the dotfiles. Review each command before enabling it.
+The local bootstrap includes removal of shell startup files and history.
 
 ## After cloning the repository
 

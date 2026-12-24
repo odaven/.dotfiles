@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 
-set -euo pipefail
+# Commands are disabled for review. Uncomment them before use.
 
-sudo -v
+# set -euo pipefail
 
-sudo apt update -q
-sudo apt upgrade -yq
-sudo apt install -yq git zsh
+# sudo -v
 
-rm -rf "$HOME/.dotfiles"
-git clone https://github.com/odaven/.dotfiles.git "$HOME/.dotfiles"
+# sudo apt update -q
+# sudo apt upgrade -yq
+# sudo apt install -yq git zsh
 
-"$HOME/.dotfiles/systems/mintbook/bootstrap"
+# rm -rf "$HOME/.dotfiles"
+# git clone https://github.com/odaven/.dotfiles.git "$HOME/.dotfiles"
+
+# "$HOME/.dotfiles/systems/mintbook/bootstrap"
