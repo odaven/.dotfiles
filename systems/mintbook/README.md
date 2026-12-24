@@ -1,9 +1,8 @@
 # MintBook setup
 
-The bootstrap scripts are commented out for review and do not install or configure
-anything. They document the Pi-based setup planned for Linux Mint, including
-Docker, Tailscale and the dotfiles. Review each command before enabling it.
-The local bootstrap includes removal of shell startup files and history.
+MacBookPro14,1
+
+<https://support.apple.com/en-us/108052>
 
 ## After cloning the repository
 
