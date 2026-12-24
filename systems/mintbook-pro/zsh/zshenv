@@ -1,3 +1,0 @@
-#!/usr/bin/env zsh
-
-export DOTFILES_MINTBOOK_PRO="$HOME/.dotfiles/systems/mintbook-pro"

@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+
+alias bat="batcat"
+
+if [[ -z "${TMUX:-}" ]]; then
+  tmux-init !mintbook
+fi

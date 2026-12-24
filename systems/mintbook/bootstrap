@@ -1,8 +1,8 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 set -euo pipefail
 
-export DOTFILES_MINTBOOK_PRO="$HOME/.dotfiles/systems/mintbook-pro"
+export DOTFILES_MINTBOOK="$HOME/.dotfiles/systems/mintbook"
 
 sudo -v
 
@@ -15,6 +15,7 @@ sudo apt install -yq \
   bat \
   btop \
   curl \
+  docker.io \
   fd-find \
   fzf \
   git \
@@ -33,7 +34,7 @@ sudo apt install -yq \
   zsh \
   zoxide
 
-"$HOME/.dotfiles/bin/do" docker install_pi
+sudo usermod -aG docker "$(whoami)"
 "$HOME/.dotfiles/bin/do" tailscale install
 
 sudo apt autoremove -yq
@@ -41,7 +42,7 @@ sudo apt clean -yq
 
 "$HOME/.dotfiles/bin/do" all config
 
-"$HOME/.dotfiles/bin/link" "systems/mintbook-pro/zsh" "$HOME/.config/zsh-local"
+"$HOME/.dotfiles/bin/link" "systems/mintbook/zsh" "$HOME/.config/zsh-local"
 
 sudo chsh -s "$(which zsh)" "$(whoami)"
 
