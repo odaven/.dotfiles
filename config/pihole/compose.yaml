@@ -1,0 +1,19 @@
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    ports:
+      - "${TAILSCALE_IP:?Set TAILSCALE_IP}:53:53/tcp"
+      - "${TAILSCALE_IP:?Set TAILSCALE_IP}:53:53/udp"
+      - "${TAILSCALE_IP:?Set TAILSCALE_IP}:443:443/tcp"
+    environment:
+      TZ: Europe/London
+      FTLCONF_webserver_api_password: "${PIHOLE_PASSWORD:?Set PIHOLE_PASSWORD}"
+      FTLCONF_dns_listeningMode: ALL
+    volumes:
+      - type: bind
+        source: "${PIHOLE_DATA_DIR:-${HOME}/.local/share/pihole}"
+        target: /etc/pihole
+        bind:
+          create_host_path: false
+    restart: unless-stopped
