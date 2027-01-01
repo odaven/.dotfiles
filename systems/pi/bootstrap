@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-export DOTFILES_RASPBERRY_PI="$HOME/.dotfiles/systems/pi"
+export DOTFILES_PI="$HOME/.dotfiles/systems/pi"
 
 sudo -v
 

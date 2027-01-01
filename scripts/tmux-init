@@ -4,7 +4,7 @@ source "$HOME/.dotfiles/lib/profile.zsh"
 
 session="${1:-!bedrock}"
 
-if is_raspberry_pi; then
+if is_pi; then
   tmux="/usr/bin/tmux"
 else
   tmux="/opt/homebrew/bin/tmux"

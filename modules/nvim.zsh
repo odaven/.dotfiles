@@ -9,7 +9,7 @@ _link() {
 }
 
 config() {
-  if is_raspberry_pi; then
+  if is_pi; then
     config_minimal
   else
     config_full

@@ -1,13 +1,13 @@
 source "$HOME/.dotfiles/lib/profile.zsh"
 
 config() {
-  if is_raspberry_pi; then
+  if is_pi; then
     "$HOME/.dotfiles/bin/link" "config/pihole/compose.yaml" "$XDG_CONFIG_HOME/pihole/compose.yaml"
   fi
 }
 
 install() {
-  if is_raspberry_pi; then
+  if is_pi; then
     # Restrict access to the .env file to its owner.
     chmod 600 "$XDG_CONFIG_HOME/pihole/.env"
 
@@ -20,7 +20,7 @@ install() {
 }
 
 update() {
-  if is_raspberry_pi; then
+  if is_pi; then
     local compose="$XDG_CONFIG_HOME/pihole/compose.yaml"
 
     docker compose -f "$compose" pull
