@@ -16,12 +16,12 @@ echo "--- MacOS Setup ---"
 
 "$HOME/.dotfiles/bin/xdg-mkdirs"
 
-"$HOME/.dotfiles/bin/do" brew install
+"$HOME/.dotfiles/bin/dotctl" brew install
 
 brew bundle install --cleanup --file "$HOME/.dotfiles/systems/macos/Brewfile"
 
 "$HOME/.dotfiles/systems/macos/os-settings"
 
-"$HOME/.dotfiles/bin/do" all config
+"$HOME/.dotfiles/bin/dotctl" all config
 
 "$HOME/.dotfiles/bin/link" "systems/macos/zsh" "$HOME/.config/zsh-local"

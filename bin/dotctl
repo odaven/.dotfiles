@@ -5,13 +5,13 @@ set -euo pipefail
 source "$HOME/.dotfiles/lib/functions.zsh"
 source "$HOME/.dotfiles/config/zsh/env.zsh"
 
-MODULES_DIR="${DO_DOTFILES:-$DOTFILES}/modules"
+MODULES_DIR="${DOTFILES_ROOT:-$DOTFILES}/modules"
 
 usage() {
   cat <<EOF
-Usage:  do <module> <method> [args...]
-	do all <method> [args...]
-	do list [module]
+Usage:  dotctl <module> <method> [args...]
+	dotctl all <method> [args...]
+	dotctl list [module]
 
 Dotfiles module runner
 
@@ -24,18 +24,18 @@ Notes:
   Methods are functions in module scripts
   [args...] are passed to the method
   Methods starting with '_' are private and hidden from listings
-  Override DO_DOTFILES to target another dotfiles root or a subdirectory root
+  Override DOTFILES_ROOT to target another dotfiles root or a subdirectory root
 
 Examples:
-  do nvim config               # Run the 'config' method for nvim
-  do nvim config "hello"       # Pass "hello" to config
-  do all config                # Run 'config' for every module (skips missing)
-  do list                      # List modules with available methods
-  do list nvim                 # List methods for a single module
+  dotctl nvim config               # Run the 'config' method for nvim
+  dotctl nvim config "hello"       # Pass "hello" to config
+  dotctl all config                # Run 'config' for every module (skips missing)
+  dotctl list                      # List modules with available methods
+  dotctl list nvim                 # List methods for a single module
 
 Override examples:
-  DO_DOTFILES=~/.dotfiles-other bin/do nvim config   # Use a different dotfiles repo root
-  DO_DOTFILES=~/.dotfiles/systems/macos bin/do list  # Use macOS sub-root in this repo
+  DOTFILES_ROOT=~/.dotfiles-other bin/dotctl nvim config   # Use a different dotfiles repo root
+  DOTFILES_ROOT=~/.dotfiles/systems/macos bin/dotctl list  # Use macOS sub-root in this repo
 EOF
 }
 

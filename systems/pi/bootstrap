@@ -33,13 +33,13 @@ sudo apt install -yq \
   zsh \
   zoxide
 
-"$HOME/.dotfiles/bin/do" docker install_pi
-"$HOME/.dotfiles/bin/do" tailscale install
+"$HOME/.dotfiles/bin/dotctl" docker install_pi
+"$HOME/.dotfiles/bin/dotctl" tailscale install
 
 sudo apt autoremove -yq
 sudo apt clean -yq
 
-"$HOME/.dotfiles/bin/do" all config
+"$HOME/.dotfiles/bin/dotctl" all config
 
 "$HOME/.dotfiles/bin/link" "systems/pi/zsh" "$HOME/.config/zsh-local"
 

@@ -5,7 +5,7 @@ set -euo pipefail
 source "$HOME/.dotfiles/lib/functions.zsh"
 source "$HOME/.dotfiles/config/zsh/env.zsh"
 
-DOTFILES_ROOT="${DO_DOTFILES:-$DOTFILES}"
+DOTFILES_ROOT="${DOTFILES_ROOT:-$DOTFILES}"
 
 link_dot() {
   local src="$DOTFILES_ROOT/$1"
